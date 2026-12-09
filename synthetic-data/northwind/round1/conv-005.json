@@ -1,0 +1,14 @@
+{
+  "conversation_id": "conv-005",
+  "client_id": "northwind",
+  "author": {"name": "Amira Haddad", "role": "Engagement Manager"},
+  "date": "2026-11-06",
+  "channel": "chat",
+  "title": "First risk: store master data",
+  "messages": [
+    {"speaker": "user", "text": "Logging our first real risk. Karim found duplicate store IDs in the store master data: 14 stores appear twice with different region codes. If we don't fix it, every store-level number in the dashboards and the forecast is wrong."},
+    {"speaker": "agent", "text": "Who owns the fix?"},
+    {"speaker": "user", "text": "Raj Mehta's team owns the store master. Raj committed to deliver a cleaned store master by 20 November. I'd rate the risk high until then."},
+    {"speaker": "agent", "text": "Noted as a high risk, owner Raj Mehta, mitigation due 20 November."}
+  ]
+}

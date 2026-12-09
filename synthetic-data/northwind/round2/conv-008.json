@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-008",
+  "client_id": "northwind",
+  "author": {"name": "Amira Haddad", "role": "Engagement Manager"},
+  "date": "2026-11-19",
+  "channel": "chat",
+  "title": "Re-plan after the platform switch",
+  "messages": [
+    {"speaker": "user", "text": "Re-plan agreed with Daniel Price and Sophie Laurent this morning, because of the move to Azure Databricks.\n\n1. Go-live moves from 15 January 2027 to 16 February 2027.\n2. The Promo Effectiveness dashboard is moved to phase 2. It is no longer part of the February go-live. Sarah Collins has been told and accepted it.\n3. Sales Performance and Inventory Health stay in scope for 16 February."},
+    {"speaker": "agent", "text": "Is there a commercial change?"},
+    {"speaker": "user", "text": "Yes. Change request CR-01 is approved: +15 person-days for the platform switch, so 135 person-days in total."}
+  ]
+}

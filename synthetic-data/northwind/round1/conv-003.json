@@ -1,0 +1,16 @@
+{
+  "conversation_id": "conv-003",
+  "client_id": "northwind",
+  "author": {"name": "Lea Martin", "role": "BI Developer"},
+  "date": "2026-11-04",
+  "channel": "chat",
+  "title": "Sales Performance dashboard requirements",
+  "messages": [
+    {"speaker": "user", "text": "Had my requirements session with Claire Dubois. She wants the Sales Performance dashboard delivered first, before the other two."},
+    {"speaker": "agent", "text": "Did she give you the KPI definitions?"},
+    {"speaker": "user", "text": "Yes. The key one: net sales = gross sales minus VAT minus returns. She was very clear that this is the definition the board uses. Also she wants weekly figures to run Monday to Sunday, not Sunday to Saturday."},
+    {"speaker": "agent", "text": "Noted. Any preference on how she reviews work in progress?"},
+    {"speaker": "user", "text": "She wants to see the numbers reconciled against her finance close before she looks at any visuals. No reconciliation, no review."},
+    {"speaker": "user", "text": "Also FYI I'm on leave from 9 November to 3 December, so Karim covers BI questions while I'm away."}
+  ]
+}

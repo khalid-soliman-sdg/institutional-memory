@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team memory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1D2433; --paper: #FFFFFF; --wash: #F2F4F7; --rule: #DCE0E6; --muted: #5F6878;
+    --marker: #FFE45C; --pencil: #B3372C;
+    --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+    --serif: "Literata", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.5 var(--sans); color: var(--ink); background: var(--paper); }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr) 420px; height: 100vh; }
+
+  .rail { background: var(--wash); border-right: 1px solid var(--rule); padding: 24px 20px; overflow-y: auto; }
+  .client { font: 600 22px/1.2 var(--serif); margin: 0 0 28px; }
+  .rail h2 { font-size: 13px; font-weight: 700; margin: 0 0 8px; color: var(--muted); }
+  .viewer { width: 100%; padding: 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); margin-bottom: 28px; }
+  .team { list-style: none; margin: 0; padding: 0; }
+  .team li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .team li:last-child { border-bottom: 0; }
+  .team .who { font-weight: 700; }
+  .team .meta { font-size: 13px; color: var(--muted); }
+  .team .you { font-size: 12px; background: var(--ink); color: var(--paper); border-radius: 3px; padding: 0 5px; margin-left: 4px; }
+
+  .main { overflow-y: auto; padding: 32px 48px 64px; }
+  .greeting { font: 400 30px/1.25 var(--serif); margin: 0 0 6px; max-width: 30ch; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+  .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--muted); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+  .count { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; margin-left: 4px; background: var(--rule); }
+  .count.alert { background: var(--pencil); color: var(--paper); }
+  .panel[hidden] { display: none; }
+
+  .new { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); padding: 0 1px; }
+  .old { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--pencil); text-decoration-thickness: 2px; margin-right: 6px; }
+  .src { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .src button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline dotted; cursor: pointer; font-size: 13px; }
+
+  .changes { list-style: none; padding: 0; margin: 0; max-width: 72ch; }
+  .changes li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .changes .date { font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .changes .what { font: 400 17px/1.45 var(--serif); }
+  .topic { font-family: var(--sans); font-weight: 700; font-size: 14px; display: block; }
+  .flag { color: var(--pencil); font-family: var(--sans); font-weight: 700; font-size: 14px; display: block; }
+  .quiet { color: var(--muted); }
+  .empty { color: var(--muted); font: 400 17px/1.5 var(--serif); max-width: 60ch; }
+
+  .brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 48px; max-width: 1000px; }
+  .brief section h3 { font: 600 18px/1.3 var(--serif); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .facts .k { font-weight: 700; display: block; font-size: 14px; }
+  .facts .v { font: 400 16px/1.45 var(--serif); }
+
+  .conflict { border: 2px solid var(--pencil); border-radius: 8px; padding: 20px 24px; max-width: 72ch; margin-bottom: 16px; }
+  .conflict h3 { font: 600 19px/1.3 var(--serif); margin: 0 0 6px; }
+  .conflict p { margin: 0 0 12px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--ink); background: var(--paper); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn.small { padding: 4px 10px; font-size: 13px; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .kept-out { margin-top: 36px; max-width: 72ch; }
+  .kept-out h3 { font: 600 17px/1.3 var(--serif); margin: 0 0 6px; }
+  .kept-out ul { margin: 0; padding-left: 20px; color: var(--muted); }
+
+  .ask { border-left: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+  .ask header { padding: 24px 24px 12px; }
+  .ask h2 { font: 600 19px/1.3 var(--serif); margin: 0; }
+  .ask header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .thread { flex: 1; overflow-y: auto; padding: 8px 24px; }
+  .msg { margin: 0 0 16px; }
+  .msg.user { background: var(--wash); border-radius: 8px; padding: 10px 12px; margin-left: 32px; white-space: pre-wrap; }
+  .msg.user .via { display: block; font-size: 12px; color: var(--muted); }
+  .msg.agent { font: 400 15px/1.55 var(--serif); }
+  .msg.agent p { margin: 0 0 8px; }
+  .msg.agent ul { margin: 0 0 8px; padding-left: 18px; }
+  .msg.error { color: var(--pencil); font-size: 13px; }
+  .reading { font-size: 13px; color: var(--muted); }
+  .reading code { font-size: 12px; }
+
+  .card { border: 1px solid var(--ink); border-radius: 8px; padding: 12px 14px; margin: 0 0 16px; }
+  .card h4 { margin: 0 0 2px; font-size: 14px; }
+  .card .from { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .card ul { list-style: none; margin: 0 0 10px; padding: 0; }
+  .card li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; padding: 6px 0; border-top: 1px solid var(--rule); font: 400 14px/1.45 var(--serif); }
+  .card li .kind { font: 700 12px/1.4 var(--sans); display: block; }
+  .card li .kind.conflict { color: var(--pencil); }
+  .card input[type=text] { width: 100%; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 4px; font: 400 14px/1.4 var(--serif); }
+  .card .done { font-size: 13px; color: var(--muted); font-style: italic; margin: 0; }
+  .card .leftout { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+
+  form.compose { padding: 12px 24px 20px; border-top: 1px solid var(--rule); }
+  .compose-row { display: flex; gap: 8px; }
+  .compose textarea { flex: 1; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 6px; resize: vertical; min-height: 42px; max-height: 40vh; }
+  .compose .modes { display: flex; gap: 12px; margin-bottom: 8px; font-size: 13px; color: var(--muted); align-items: center; }
+  .compose .modes label { cursor: pointer; }
+
+  dialog { border: 1px solid var(--rule); border-radius: 8px; max-width: 620px; padding: 24px; }
+  dialog::backdrop { background: rgba(29, 36, 51, .35); }
+  dialog h3 { font: 600 18px/1.3 var(--serif); margin: 0 0 4px; }
+  dialog .meta { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  dialog .turn { margin: 0 0 10px; font: 400 15px/1.5 var(--serif); white-space: pre-line; }
+  dialog .turn b { font-family: var(--sans); font-size: 13px; display: block; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live::after { content: ""; display: inline-block; width: 1.2em; animation: dots 1s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
+    @keyframes dots { from { width: 0; } to { width: 1.2em; } }
+  }
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 1fr; height: auto; }
+    .rail, .ask { border: 0; border-bottom: 1px solid var(--rule); }
+    .main { padding: 24px 20px 40px; }
+    .thread { max-height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Client and team">
+    <p class="client" id="client">Loading</p>
+    <h2><label for="viewer">Viewing as</label></h2>
+    <select id="viewer" class="viewer"></select>
+    <h2>Team on this client</h2>
+    <ul class="team" id="team"></ul>
+  </aside>
+
+  <main class="main">
+    <h1 class="greeting" id="greeting"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-controls="p-changes" aria-selected="true">What changed <span class="count" id="n-changes"></span></button>
+      <button class="tab" role="tab" aria-controls="p-brief" aria-selected="false">Client brief</button>
+      <button class="tab" role="tab" aria-controls="p-review" aria-selected="false">Needs review <span class="count" id="n-review">0</span></button>
+    </div>
+    <div class="panel" id="p-changes" role="tabpanel"><ul class="changes" id="changes"></ul></div>
+    <div class="panel" id="p-brief" role="tabpanel" hidden><div class="brief" id="brief"></div></div>
+    <div class="panel" id="p-review" role="tabpanel" hidden>
+      <div id="conflicts"></div>
+      <div class="kept-out" id="kept-out"></div>
+    </div>
+  </main>
+
+  <aside class="ask" aria-label="Team memory chat">
+    <header>
+      <h2>Talk to the team memory</h2>
+      <p>Your chat is private. Only what you Save goes into the team memory.</p>
+    </header>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form class="compose" id="compose">
+      <div class="modes" role="radiogroup" aria-label="What you are sending">
+        <label><input type="radio" name="channel" value="chat" checked> Message</label>
+        <label><input type="radio" name="channel" value="meeting-notes"> Meeting notes</label>
+        <label><input type="radio" name="channel" value="email"> Email</label>
+      </div>
+      <div class="compose-row">
+        <textarea id="q" rows="1" placeholder="Ask about the client, or share an update" aria-label="Your message"></textarea>
+        <button class="btn primary" type="submit" id="send">Send</button>
+      </div>
+    </form>
+  </aside>
+</div>
+
+<dialog id="conv-dialog">
+  <h3 id="cd-title"></h3>
+  <p class="meta" id="cd-meta"></p>
+  <div id="cd-body"></div>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+const first = (name) => (name || "").split(" ")[0];
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+
+let S = null;          // last /api/state
+let viewer = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+
+async function refresh() {
+  S = await api("/api/state");
+  const saved = localStorage.getItem("viewer");
+  viewer = S.team.find((m) => m.name === (viewer?.name || saved)) || S.team[0];
+  if (!thread) showThread();
+  render();
+}
+
+function srcBtn(conv, author, date) {
+  return `<span class="src">(<button data-conv="${esc(conv)}">${esc(first(author))}, ${fmt(date)}</button>)</span>`;
+}
+
+function render() {
+  $("#client").textContent = S.client;
+  $("#viewer").innerHTML = S.team.map((m) => `<option ${m.name === viewer.name ? "selected" : ""}>${esc(m.name)}</option>`).join("");
+  $("#team").innerHTML = S.team.map((m) => `<li><span class="who">${esc(m.name)}</span>${m.name === viewer.name ? '<span class="you">you</span>' : ""}
+    <div class="meta">${esc(m.role)}. Last here ${m.last_seen === S.today ? "today" : fmt(m.last_seen)}</div></li>`).join("");
+
+  const files = S.memory.files;
+  const openConflicts = files["conflicts.md"].active;
+  const since = S.memory.changes.filter((c) => c.date > viewer.last_seen && c.kind !== "resolved");
+  const days = daysBetween(viewer.last_seen, S.today);
+  $("#greeting").textContent = since.length
+    ? `${first(viewer.name)}, ${since.length === 1 ? "one thing" : since.length + " things"} changed on ${S.client.split(" ")[0]} since you were last here.`
+    : `${first(viewer.name)}, you're up to date on ${S.client.split(" ")[0]}.`;
+  $("#sub").textContent = `Your last visit was on ${fmt(viewer.last_seen)}${days > 0 ? `, ${days} day${days > 1 ? "s" : ""} ago` : ""}. Newest first.`;
+  $("#n-changes").textContent = since.length;
+  $("#changes").innerHTML = since.length ? since.map((c) => {
+    let body;
+    if (c.kind === "conflict") body = `<span class="flag">Needs review: ${esc(c.topic)}</span>${esc(c.new)}`;
+    else if (c.kind === "closed") body = `<span class="topic">${esc(c.topic)}: closed</span>${c.old ? `<span class="old">${esc(c.old)}</span>` : ""}<span class="quiet">${esc(c.new)}</span>`;
+    else body = `<span class="topic">${esc(c.topic)}</span>${c.old ? `<span class="old">${esc(c.old)}</span>` : ""}<span class="new">${esc(c.new)}</span>`;
+    return `<li><span class="date">${fmt(c.date)}</span><div class="what">${body} ${srcBtn(c.conv, c.author, c.date)}</div></li>`;
+  }).join("") : `<p class="empty">Nothing new. Ask a question on the right, or open the client brief.</p>`;
+
+  const sections = [["Plan", "overview.md"], ["Decisions", "decisions.md"], ["People", "people.md"], ["Open items", "open-items.md"], ["Risks", "risks.md"]];
+  $("#brief").innerHTML = sections.map(([title, f]) => {
+    const doc = files[f];
+    const items = doc.active.map((l) => {
+      const fresh = l.date > viewer.last_seen;
+      const prev = fresh ? Object.values(files).flatMap((d) => d.past).find((p) => p.note.startsWith(`superseded by ${l.id} `)) : null;
+      return `<li><span class="k">${esc(l.topic)}</span><span class="v">${prev ? `<span class="old">${esc(prev.text)}</span>` : ""}<span class="${fresh ? "new" : ""}">${esc(l.text)}</span></span> ${srcBtn(l.conv, l.author, l.date)}</li>`;
+    }).join("");
+    return `<section><h3>${title}</h3><ul class="facts">${items || '<li class="quiet">Nothing yet</li>'}</ul></section>`;
+  }).join("");
+
+  $("#n-review").textContent = openConflicts.length;
+  $("#n-review").classList.toggle("alert", openConflicts.length > 0);
+  $("#conflicts").innerHTML = openConflicts.length ? openConflicts.map((c) => {
+    const ref = (c.extra.match(/conflicts with ([A-Z]-\d+)/) || [])[1];
+    const current = ref && Object.values(files).flatMap((d) => d.active).find((l) => l.id === ref);
+    const reason = c.extra.replace(/conflicts with [A-Z]-\d+( · )?/, "");
+    return `<div class="conflict"><h3>${esc(c.text)}</h3>
+      <p>From ${srcBtn(c.conv, c.author, c.date)}. ${esc(reason)}</p>
+      ${current ? `<p>Current record: ${esc(current.text)} ${srcBtn(current.conv, current.author, current.date)}</p>` : ""}
+      <div class="actions"><button class="btn primary" data-resolve="${c.id}" data-accept="0">Keep the current record</button>
+      <button class="btn" data-resolve="${c.id}" data-accept="1">It's confirmed, update memory</button></div></div>`;
+  }).join("") : `<p class="empty">Nothing to review. Contradictions from unconfirmed sources land here instead of changing memory.</p>`;
+  const lo = S.left_out;
+  $("#kept-out").innerHTML = lo.length ? `<h3>Left out of memory on purpose</h3><ul>${lo.flatMap((e) =>
+    e.items.map((i) => `<li>${esc(i)} (${esc(first(e.author))}, ${fmt(e.date)})</li>`)).join("")}</ul>` : "";
+}
+
+// Tabs, viewer, sources, conflicts
+document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t === tab));
+  document.querySelectorAll(".panel").forEach((p) => p.hidden = p.id !== tab.getAttribute("aria-controls"));
+}));
+$("#viewer").addEventListener("change", (e) => {
+  viewer = S.team.find((m) => m.name === e.target.value);
+  localStorage.setItem("viewer", viewer.name);
+  showThread();
+  render();
+});
+document.addEventListener("click", async (e) => {
+  const t = e.target;
+  if (t.dataset.conv) {
+    const c = await api(`/api/conversation/${encodeURIComponent(t.dataset.conv)}`);
+    $("#cd-title").textContent = c.title;
+    $("#cd-meta").textContent = `${c.author.name}, ${fmt(c.date)}, ${c.channel}. ${c.conversation_id}`;
+    $("#cd-body").innerHTML = c.messages.map((m) => `<p class="turn"><b>${m.speaker === "user" ? esc(c.author.name) : "Agent"}</b>${esc(m.text)}</p>`).join("");
+    $("#conv-dialog").showModal();
+  }
+  if (t.dataset.resolve) {
+    t.disabled = true;
+    await api("/api/resolve", { id: t.dataset.resolve, accept: t.dataset.accept === "1", by: viewer.name });
+    await refresh();
+  }
+});
+
+// ---- Chat ----
+// Each person's chat is private to them; only saved memory is shared.
+const threadBox = $("#thread");
+const threads = {};
+let thread = null;
+function showThread() {
+  if (!threads[viewer.name]) threads[viewer.name] = document.createElement("div");
+  thread = threads[viewer.name];
+  threadBox.replaceChildren(thread);
+}
+const scroll = () => threadBox.scrollTop = threadBox.scrollHeight;
+const KIND = { added: "New", updated: "Update", closed: "Close", conflict: "Needs review" };
+
+function mdLite(text) {
+  const blocks = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split(/\n{2,}/);
+  return blocks.map((b) => {
+    const lines = b.split("\n");
+    if (lines.every((l) => /^\s*[-*] /.test(l))) return `<ul>${lines.map((l) => `<li>${l.replace(/^\s*[-*] /, "")}</li>`).join("")}</ul>`;
+    return `<p>${lines.join("<br>")}</p>`;
+  }).join("");
+}
+
+function proposalCard(p) {
+  const card = document.createElement("div");
+  card.className = "card";
+  const left = p.not_kept.length ? `<p class="leftout">Left out on purpose: ${esc(p.not_kept.join(", "))}</p>` : "";
+  card.innerHTML = `<h4>Memory update</h4><p class="from">From ${esc(first(p.author))}, ${fmt(p.date)}. Uncheck anything that shouldn't be saved.</p>
+    <ul>${p.changes.map((c, i) => `<li><input type="checkbox" checked data-i="${i}" aria-label="Keep this change">
+      <div><span class="kind ${c.kind}">${KIND[c.kind] || c.kind}: ${esc(c.topic)}</span>
+      ${c.old_text ? `<span class="old">${esc(c.old_text)}</span>` : ""}<span class="${c.kind === "conflict" ? "" : "new"}" data-text="${i}">${esc(c.new_text)}</span>
+      ${c.kind === "conflict" && c.reason ? `<br><span class="quiet">${esc(c.reason)}</span>` : ""}</div></li>`).join("")}</ul>
+    ${left}<div class="actions"><button class="btn primary small" data-act="save">Save</button>
+    <button class="btn small" data-act="edit">Edit</button><button class="btn small" data-act="drop">Don't save</button></div>`;
+  card.addEventListener("click", async (e) => {
+    const act = e.target.dataset.act;
+    if (!act) return;
+    if (act === "edit") {
+      card.querySelectorAll("[data-text]").forEach((s) => {
+        s.outerHTML = `<input type="text" data-edit="${s.dataset.text}" value="${esc(p.changes[+s.dataset.text].new_text)}">`;
+      });
+      e.target.remove();
+      return;
+    }
+    if (act === "drop") { card.querySelector(".actions").outerHTML = `<p class="done">Not saved.</p>`; return; }
+    card.querySelectorAll("[data-edit]").forEach((inp) => p.changes[+inp.dataset.edit].new_text = inp.value);
+    const keep = [...card.querySelectorAll("input[type=checkbox]")].filter((x) => x.checked).map((x) => p.changes[+x.dataset.i]);
+    if (!keep.length) { card.querySelector(".actions").outerHTML = `<p class="done">Not saved.</p>`; return; }
+    e.target.disabled = true;
+    try {
+      const r = await api("/api/save", { conv: p.conv, author: p.author, date: p.date, changes: keep,
+                                         text: p.text, channel: p.channel, not_kept: p.not_kept });
+      card.querySelector(".actions").outerHTML = `<p class="done">Saved to team memory (${r.written.join(", ")}). Everyone sees it now.</p>`;
+      await refresh();
+    } catch (err) { e.target.disabled = false; card.insertAdjacentHTML("beforeend", `<p class="msg error">${esc(err.message)}</p>`); }
+  });
+  return card;
+}
+
+function askAgent(q) {
+  const thread = threads[viewer.name];
+  return new Promise((resolve) => {
+    const reading = document.createElement("div");
+    reading.className = "msg reading live";
+    reading.textContent = "Reading team memory";
+    thread.appendChild(reading);
+    const answer = document.createElement("div");
+    answer.className = "msg agent";
+    let text = "";
+    const reads = new Set();
+    const es = new EventSource(`/api/ask?q=${encodeURIComponent(q)}&viewer=${encodeURIComponent(viewer.name)}`);
+    es.onmessage = (m) => {
+      const ev = JSON.parse(m.data);
+      if (ev.type === "read") { reads.add(ev.target); reading.innerHTML = `Reading team memory: ${[...reads].map((f) => `<code>${esc(f)}</code>`).join(", ")}`; }
+      if (ev.type === "text") { text += ev.text; answer.innerHTML = mdLite(text); if (!answer.isConnected) thread.appendChild(answer); }
+      if (ev.type === "error") { thread.insertAdjacentHTML("beforeend", `<p class="msg error">${esc(ev.text)}</p>`); }
+      if (ev.type === "done" || ev.type === "error") { es.close(); reading.classList.remove("live"); resolve(); }
+      scroll();
+    };
+    es.onerror = () => { es.close(); reading.classList.remove("live"); resolve(); };
+    scroll();
+  });
+}
+
+$("#compose").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("#q").value.trim();
+  if (!text) return;
+  const channel = document.querySelector("input[name=channel]:checked").value;
+  $("#q").value = "";
+  $("#send").disabled = true;
+  thread.insertAdjacentHTML("beforeend", `<div class="msg user">${channel !== "chat" ? `<span class="via">${channel === "email" ? "Email" : "Meeting notes"}</span>` : ""}${esc(text)}</div>`);
+  scroll();
+  // A message that reads like a question goes to the agent at once; extraction runs alongside.
+  const looksLikeQuestion = channel === "chat" && /\?\s*$/.test(text);
+  const asking = looksLikeQuestion ? askAgent(text) : null;
+  const mine = thread;
+  try {
+    const p = await api("/api/propose", { author: viewer.name, text, channel });
+    p.text = text; p.channel = channel;
+    if (p.changes.length) { mine.appendChild(proposalCard(p)); }
+    else if (!p.is_question && p.ack) { mine.insertAdjacentHTML("beforeend", `<div class="msg agent"><p>${esc(p.ack)}</p></div>`); }
+    if (p.is_question && !asking) await askAgent(text);
+  } catch (err) {
+    thread.insertAdjacentHTML("beforeend", `<p class="msg error">${esc(err.message)}</p>`);
+  }
+  await asking;
+  $("#send").disabled = false;
+  scroll();
+});
+$("#q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && document.querySelector("input[name=channel]:checked").value === "chat") {
+    e.preventDefault(); $("#compose").requestSubmit();
+  }
+});
+
+refresh().catch((err) => {
+  $("#greeting").textContent = "Can't reach the team memory.";
+  $("#sub").textContent = err.message;
+});
+</script>
+</body>
+</html>

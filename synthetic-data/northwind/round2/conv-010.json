@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-010",
+  "client_id": "northwind",
+  "author": {"name": "Karim Benali", "role": "Data Engineer"},
+  "date": "2026-11-20",
+  "channel": "email",
+  "title": "Net sales definition updated",
+  "messages": [
+    {"speaker": "user", "text": "Covering BI for Lea, sharing an email from Claire Dubois:\n\nSubject: Net sales — updated definition\n\nKarim,\nAfter our audit committee, the board has changed the definition. From now on, net sales = gross sales minus VAT minus returns minus staff discounts. Please apply this in the Sales Performance dashboard. The old definition (without staff discounts) should no longer be used anywhere.\nRegards,\nClaire Dubois, Finance Director"},
+    {"speaker": "agent", "text": "Thanks. Does this change the week definition too?"},
+    {"speaker": "user", "text": "No, weeks still run Monday to Sunday."}
+  ]
+}

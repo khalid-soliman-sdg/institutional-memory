@@ -1,0 +1,16 @@
+{
+  "conversation_id": "conv-007",
+  "client_id": "northwind",
+  "author": {"name": "Karim Benali", "role": "Data Engineer"},
+  "date": "2026-11-18",
+  "channel": "chat",
+  "title": "Platform switch to Azure",
+  "messages": [
+    {"speaker": "user", "text": "Follow-up from Raj Mehta, and it's a big one. Northwind just signed an enterprise agreement with Microsoft. The target platform changes from Snowflake on AWS to Azure Databricks. Snowflake is dropped."},
+    {"speaker": "agent", "text": "Does ingestion change too?"},
+    {"speaker": "user", "text": "Yes. Fivetran is out; we ingest with Azure Data Factory instead. Region is West Europe."},
+    {"speaker": "user", "text": "Good news on the other side: the VPN is finally working since 16 November, so I'm unblocked on network access."},
+    {"speaker": "agent", "text": "Noted. Will this affect the timeline?"},
+    {"speaker": "user", "text": "Almost certainly. Amira is reworking the plan with Northwind this week."}
+  ]
+}

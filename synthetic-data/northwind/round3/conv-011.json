@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-011",
+  "client_id": "northwind",
+  "author": {"name": "Amira Haddad", "role": "Engagement Manager"},
+  "date": "2026-12-01",
+  "channel": "meeting-notes",
+  "title": "First steering with Sophie Laurent",
+  "messages": [
+    {"speaker": "user", "text": "STEERING — Northwind — Tue 1 Dec 2026 — first one chaired by Sophie Laurent (interim CDO).\n\n- Sophie confirmed the plan: Azure Databricks, go-live 16 February 2027, Promo Effectiveness in phase 2.\n- Live demo of Sales Performance went well. She asked for drill-down from region to store.\n- New action: Karim sends a data quality report every Monday (duplicates, late files, failed loads), starting 7 December.\n- Raj Mehta delivered the cleaned store master on 27 November. The duplicate store IDs are fixed, so we can close that risk.\n- Mid-December steering moves to Tuesday 15 December; Tom presents the forecast pilot results there."},
+    {"speaker": "agent", "text": "Thanks. Did Sophie ask for anything else for the next steering?"},
+    {"speaker": "user", "text": "The region-to-store drill-down in Sales Performance, live. Lea will pick that up when she's back on 4 December."}
+  ]
+}

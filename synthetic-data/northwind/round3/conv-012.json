@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-012",
+  "client_id": "northwind",
+  "author": {"name": "Tom Okafor", "role": "Data Scientist"},
+  "date": "2026-12-03",
+  "channel": "chat",
+  "title": "Forecast pilot: Bakery fixed",
+  "messages": [
+    {"speaker": "user", "text": "Good news on the pilot. With the promo and weather features, Bakery is now at 13% MAPE. All three categories are under the 15% target: Dairy 11%, Bakery 13%, Frozen 12%."},
+    {"speaker": "agent", "text": "Great. Is that ready for the 15 December steering?"},
+    {"speaker": "user", "text": "Yes. I'll present it as a live notebook since Sophie prefers demos over slides."}
+  ]
+}

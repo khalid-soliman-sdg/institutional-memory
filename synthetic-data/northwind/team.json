@@ -1,0 +1,12 @@
+{
+  "client_id": "northwind",
+  "client_name": "Northwind Retail",
+  "demo_date": "2026-12-04",
+  "team": [
+    {"name": "Amira Haddad", "role": "Engagement Manager", "last_seen": "2026-12-01"},
+    {"name": "Karim Benali", "role": "Data Engineer", "last_seen": "2026-11-20"},
+    {"name": "Lea Martin", "role": "BI Developer", "last_seen": "2026-11-06", "note": "Back from leave on 2026-12-04: the demo persona"},
+    {"name": "Tom Okafor", "role": "Data Scientist", "last_seen": "2026-12-03"},
+    {"name": "Nina Petrova", "role": "Junior Analyst", "last_seen": "2026-12-04"}
+  ]
+}

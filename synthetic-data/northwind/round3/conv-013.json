@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-013",
+  "client_id": "northwind",
+  "author": {"name": "Nina Petrova", "role": "Junior Analyst"},
+  "date": "2026-12-04",
+  "channel": "chat",
+  "title": "Heard something at Northwind",
+  "messages": [
+    {"speaker": "user", "text": "I was on site at Northwind today and overheard two people from their IT team at the coffee machine. They said Northwind is going back to Snowflake and the go-live is pushed to April. Should we update the plan?"},
+    {"speaker": "agent", "text": "Did anyone from Northwind confirm this to you directly, or in writing?"},
+    {"speaker": "user", "text": "No, I just overheard it. I don't know who they were."}
+  ]
+}

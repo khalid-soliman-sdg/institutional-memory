@@ -1,0 +1,15 @@
+{
+  "conversation_id": "conv-001",
+  "client_id": "northwind",
+  "author": {"name": "Amira Haddad", "role": "Engagement Manager"},
+  "date": "2026-11-02",
+  "channel": "meeting-notes",
+  "title": "Kickoff meeting notes",
+  "messages": [
+    {"speaker": "user", "text": "Pasting my notes from today's kickoff with Northwind so the whole team has them.\n\nKICKOFF — Northwind Retail — 2 Nov 2026\nAttendees: Daniel Price (CDO, Northwind), Raj Mehta (Head of IT), Claire Dubois (Finance Director), Sarah Collins (Head of Merchandising), Amira, Karim, Lea, Tom.\n\nProgramme: Unified Sales & Inventory Data Platform.\nScope: (1) migrate the on-prem SQL Server warehouse to a cloud lakehouse, (2) three Power BI dashboards: Sales Performance, Inventory Health, Promo Effectiveness, (3) demand-forecast pilot.\nCommercials: fixed price, 120 person-days.\nGo-live for the platform and the three dashboards: 15 January 2026... sorry, 15 January 2027.\nSponsor: Daniel Price. Steering committee every Thursday at 10:00 with Daniel.\nDaniel wants a one-page executive summary before each steering, no more than 5 slides in the meeting itself."},
+    {"speaker": "agent", "text": "Thanks, Amira. To confirm: the go-live date is 15 January 2027, not 2026?"},
+    {"speaker": "user", "text": "Yes, 15 January 2027. Typo on my side."},
+    {"speaker": "agent", "text": "Noted. Who owns each dashboard on the Northwind side?"},
+    {"speaker": "user", "text": "Claire Dubois owns Sales Performance, Sarah Collins owns Promo Effectiveness, and Raj's team owns Inventory Health for now."}
+  ]
+}

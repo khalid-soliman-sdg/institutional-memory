@@ -6,3 +6,7 @@ __pycache__/
 .environment_id
 .memory_store_id
 outputs/
+
+# team-memory app (per-user ids, local transcripts)
+.app_ids.json
+runtime/

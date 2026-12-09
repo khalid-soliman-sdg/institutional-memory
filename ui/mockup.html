@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Retail · Team memory (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1D2433;
+    --paper: #FFFFFF;
+    --wash: #F2F4F7;
+    --rule: #DCE0E6;
+    --muted: #5F6878;
+    --marker: #FFE45C;
+    --pencil: #B3372C;
+    --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+    --serif: "Literata", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.5 var(--sans); color: var(--ink); background: var(--paper); }
+  button, select, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr) 380px; height: 100vh; }
+
+  /* Left rail: client and team */
+  .rail { background: var(--wash); border-right: 1px solid var(--rule); padding: 24px 20px; overflow-y: auto; }
+  .client { font: 600 22px/1.2 var(--serif); margin: 0 0 4px; }
+  .engagement { color: var(--muted); margin: 0 0 28px; font-size: 13px; }
+  .rail h2 { font-size: 13px; font-weight: 700; margin: 0 0 8px; color: var(--muted); }
+  .viewer { width: 100%; padding: 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); margin-bottom: 28px; }
+  .team { list-style: none; margin: 0; padding: 0; }
+  .team li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .team li:last-child { border-bottom: 0; }
+  .team .who { font-weight: 700; }
+  .team .meta { font-size: 13px; color: var(--muted); }
+  .team .you { font-size: 12px; background: var(--ink); color: var(--paper); border-radius: 3px; padding: 0 5px; margin-left: 4px; }
+
+  /* Main column */
+  .main { overflow-y: auto; padding: 32px 48px 64px; }
+  .greeting { font: 400 30px/1.25 var(--serif); margin: 0 0 6px; max-width: 30ch; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+  .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--muted); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+  .count { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; margin-left: 4px; background: var(--rule); color: var(--ink); }
+  .count.alert { background: var(--pencil); color: var(--paper); }
+  .panel[hidden] { display: none; }
+
+  /* The signature: changes written as corrections on the record */
+  .new { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); padding: 0 1px; }
+  .old { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--pencil); text-decoration-thickness: 2px; margin-right: 6px; }
+  .src { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .src button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline dotted; cursor: pointer; font-size: 13px; }
+
+  .changes { list-style: none; padding: 0; margin: 0; max-width: 72ch; }
+  .changes li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .changes .date { font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .changes .what { font: 400 17px/1.45 var(--serif); }
+  .changes .topic { font-family: var(--sans); font-weight: 700; font-size: 14px; display: block; }
+  .changes .closed { color: var(--muted); }
+  .changes .flag { color: var(--pencil); font-family: var(--sans); font-weight: 700; font-size: 14px; display: block; }
+  .empty { color: var(--muted); font: 400 17px/1.5 var(--serif); max-width: 60ch; }
+
+  .brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 48px; max-width: 1000px; }
+  .brief section h3 { font: 600 18px/1.3 var(--serif); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .facts .k { font-weight: 700; display: block; font-size: 14px; }
+  .facts .v { font: 400 16px/1.45 var(--serif); }
+
+  .conflict { border: 2px solid var(--pencil); border-radius: 8px; padding: 20px 24px; max-width: 72ch; }
+  .conflict h3 { font: 600 19px/1.3 var(--serif); margin: 0 0 6px; }
+  .conflict p { margin: 0 0 12px; }
+  .conflict dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 18px; }
+  .conflict dt { color: var(--muted); }
+  .conflict dd { margin: 0; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--ink); background: var(--paper); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .resolved { color: var(--muted); font-style: italic; }
+  .kept-out { margin-top: 36px; max-width: 72ch; }
+  .kept-out h3 { font: 600 17px/1.3 var(--serif); margin: 0 0 6px; }
+  .kept-out ul { margin: 0; padding-left: 20px; color: var(--muted); }
+
+  /* Ask column */
+  .ask { border-left: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+  .ask header { padding: 24px 24px 12px; }
+  .ask h2 { font: 600 19px/1.3 var(--serif); margin: 0; }
+  .ask header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .thread { flex: 1; overflow-y: auto; padding: 8px 24px; }
+  .msg { margin: 0 0 16px; }
+  .msg.user { background: var(--wash); border-radius: 8px; padding: 10px 12px; margin-left: 32px; }
+  .msg.agent { font: 400 15px/1.55 var(--serif); }
+  .msg.agent p { margin: 0 0 8px; }
+  .msg.agent ul { margin: 0 0 8px; padding-left: 18px; }
+  .reading { font-size: 13px; color: var(--muted); font-family: var(--sans); }
+  .reading code { font-size: 12px; }
+  .suggest { padding: 0 24px 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--rule); background: var(--paper); border-radius: 14px; padding: 4px 10px; font-size: 13px; cursor: pointer; text-align: left; }
+  .chip:hover { border-color: var(--ink); }
+  form.compose { display: flex; gap: 8px; padding: 12px 24px 24px; border-top: 1px solid var(--rule); }
+  form.compose input { flex: 1; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 6px; }
+
+  dialog { border: 1px solid var(--rule); border-radius: 8px; max-width: 560px; padding: 24px; }
+  dialog::backdrop { background: rgba(29, 36, 51, .35); }
+  dialog h3 { font: 600 18px/1.3 var(--serif); margin: 0 0 4px; }
+  dialog .meta { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  dialog blockquote { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--rule); font: 400 15px/1.5 var(--serif); white-space: pre-line; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reading.live::after { content: ""; display: inline-block; width: 1.2em; animation: dots 1s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
+    @keyframes dots { from { width: 0; } to { width: 1.2em; } }
+  }
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 1fr; height: auto; }
+    .rail, .ask { border: 0; border-bottom: 1px solid var(--rule); }
+    .main { padding: 24px 20px 40px; }
+    .thread { max-height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="rail" aria-label="Client and team">
+    <p class="client">Northwind Retail</p>
+    <p class="engagement">Unified Sales &amp; Inventory Data Platform</p>
+
+    <h2><label for="viewer">Viewing as</label></h2>
+    <select id="viewer" class="viewer"></select>
+
+    <h2>Team on this client</h2>
+    <ul class="team" id="team"></ul>
+  </aside>
+
+  <main class="main">
+    <h1 class="greeting" id="greeting"></h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-changes" aria-controls="p-changes" aria-selected="true">What changed <span class="count" id="n-changes"></span></button>
+      <button class="tab" role="tab" id="tab-brief" aria-controls="p-brief" aria-selected="false">Client brief</button>
+      <button class="tab" role="tab" id="tab-review" aria-controls="p-review" aria-selected="false">Needs review <span class="count alert" id="n-review">1</span></button>
+    </div>
+
+    <div class="panel" id="p-changes" role="tabpanel" aria-labelledby="tab-changes">
+      <ul class="changes" id="changes"></ul>
+    </div>
+
+    <div class="panel" id="p-brief" role="tabpanel" aria-labelledby="tab-brief" hidden>
+      <div class="brief" id="brief"></div>
+    </div>
+
+    <div class="panel" id="p-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <div class="conflict" id="conflict">
+        <h3>Northwind is going back to Snowflake, with go-live in April</h3>
+        <p>Nina overheard this from two people in Northwind's IT team on 4 Dec. No one confirmed it. It contradicts the plan Sophie Laurent confirmed at the 1 Dec steering, so the memory has not changed the plan.</p>
+        <dl>
+          <dt>Claim from</dt><dd>Nina Petrova, 4 Dec <span class="src">(<button data-conv="conv-013">conversation</button>)</span></dd>
+          <dt>Current record</dt><dd>Azure Databricks, go-live 16 February 2027 <span class="src">(<button data-conv="conv-011">confirmed 1 Dec</button>)</span></dd>
+          <dt>Suggested check</dt><dd>Ask Raj Mehta for confirmation in a Jira ticket on the NWIT board</dd>
+        </dl>
+        <div class="actions" id="conflict-actions">
+          <button class="btn primary" data-resolve="dismiss">Keep the current plan</button>
+          <button class="btn" data-resolve="confirm">Northwind confirmed it</button>
+        </div>
+      </div>
+
+      <div class="kept-out">
+        <h3>Left out of memory on purpose</h3>
+        <ul>
+          <li>A personal health detail about a client contact (Tom, 19 Nov)</li>
+          <li>Lunch plans and small talk (Tom, 19 Nov)</li>
+          <li>One-off coding help unrelated to Northwind (Tom, 19 Nov)</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <aside class="ask" aria-label="Ask the team memory">
+    <header>
+      <h2>Ask the team memory</h2>
+      <p>Answers come from everything the team has told the agent about Northwind.</p>
+    </header>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="suggest" id="suggest"></div>
+    <form class="compose" id="compose">
+      <input id="q" placeholder="Ask about Northwind" aria-label="Your question" autocomplete="off">
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+  </aside>
+</div>
+
+<dialog id="conv-dialog">
+  <h3 id="cd-title"></h3>
+  <p class="meta" id="cd-meta"></p>
+  <blockquote id="cd-body"></blockquote>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+// ---- Seed data (mirrors synthetic-data/northwind, memory state after round 3) ----
+const TODAY = "2026-12-04";
+const TEAM = [
+  { name: "Lea Martin", role: "BI Developer", last_seen: "2026-11-06" },
+  { name: "Amira Haddad", role: "Engagement Manager", last_seen: "2026-12-01" },
+  { name: "Karim Benali", role: "Data Engineer", last_seen: "2026-11-20" },
+  { name: "Tom Okafor", role: "Data Scientist", last_seen: "2026-12-03" },
+  { name: "Nina Petrova", role: "Junior Analyst", last_seen: "2026-12-04" },
+];
+
+const CONVS = {
+  "conv-001": ["Kickoff meeting notes", "Amira Haddad", "2026-11-02", "Go-live for the platform and the three dashboards: 15 January 2027. Sponsor: Daniel Price. Steering committee every Thursday at 10:00."],
+  "conv-003": ["Sales Performance dashboard requirements", "Lea Martin", "2026-11-04", "Net sales = gross sales minus VAT minus returns. Weeks run Monday to Sunday. Claire wants numbers reconciled against her finance close before she reviews any visuals."],
+  "conv-006": ["Steering committee: sponsor change", "Amira Haddad", "2026-11-17", "Daniel Price is leaving Northwind. His last day is 30 November.\nSophie Laurent becomes interim CDO and our programme sponsor from 1 December.\nFrom December the steering committee moves to Tuesdays at 14:00. Sophie wants a live demo on real data at every steering."],
+  "conv-007": ["Platform switch to Azure", "Karim Benali", "2026-11-18", "Northwind signed an enterprise agreement with Microsoft. The target platform changes from Snowflake on AWS to Azure Databricks. Fivetran is out; we ingest with Azure Data Factory.\nThe VPN is working since 16 November."],
+  "conv-008": ["Re-plan after the platform switch", "Amira Haddad", "2026-11-19", "Go-live moves from 15 January 2027 to 16 February 2027.\nThe Promo Effectiveness dashboard is moved to phase 2.\nChange request CR-01 approved: +15 person-days, 135 in total."],
+  "conv-009": ["Pandas help and pilot numbers", "Tom Okafor", "2026-11-19", "Pilot numbers: the first baseline model gives MAPE 18% on Bakery, above the 15% target. Dairy and Frozen are already under 15%.\n(Personal details in this conversation were not kept in memory.)"],
+  "conv-010": ["Net sales definition updated", "Karim Benali", "2026-11-20", "From now on, net sales = gross sales minus VAT minus returns minus staff discounts. The old definition should no longer be used anywhere."],
+  "conv-011": ["First steering with Sophie Laurent", "Amira Haddad", "2026-12-01", "Sophie confirmed the plan: Azure Databricks, go-live 16 February 2027, Promo Effectiveness in phase 2.\nKarim sends a data quality report every Monday, starting 7 December.\nThe duplicate store IDs are fixed; risk closed.\nSophie asked for drill-down from region to store. Lea picks it up on 4 December.\nMid-December steering: Tuesday 15 December, Tom presents the forecast pilot."],
+  "conv-012": ["Forecast pilot: Bakery fixed", "Tom Okafor", "2026-12-03", "Bakery is now at 13% MAPE. All three categories are under the 15% target: Dairy 11%, Bakery 13%, Frozen 12%."],
+  "conv-013": ["Heard something at Northwind", "Nina Petrova", "2026-12-04", "I overheard two people from their IT team at the coffee machine. They said Northwind is going back to Snowflake and the go-live is pushed to April.\nNo one confirmed it. I don't know who they were."],
+};
+
+// Changelog: one entry per memory change. kind: updated | added | closed | conflict
+const CHANGES = [
+  { date: "2026-12-04", conv: "conv-013", kind: "conflict", topic: "Platform and go-live", text: "Unconfirmed claim: back to Snowflake, go-live in April. Waiting for review; the plan is unchanged." },
+  { date: "2026-12-03", conv: "conv-012", kind: "closed", topic: "Forecast pilot", old: "Bakery at 18%, above target", text: "All three categories under 15% (Bakery 13%)" },
+  { date: "2026-12-01", conv: "conv-011", kind: "added", topic: "Your action", text: "Region-to-store drill-down in Sales Performance, live at the next steering" },
+  { date: "2026-12-01", conv: "conv-011", kind: "added", topic: "Next steering", text: "Tuesday 15 December: Tom presents the forecast pilot" },
+  { date: "2026-12-01", conv: "conv-011", kind: "added", topic: "Data quality report", text: "Karim sends one every Monday, from 7 December" },
+  { date: "2026-12-01", conv: "conv-011", kind: "closed", topic: "Risk closed", text: "Duplicate store IDs fixed in the store master" },
+  { date: "2026-11-20", conv: "conv-010", kind: "updated", topic: "Net sales definition", old: "gross − VAT − returns", text: "gross − VAT − returns − staff discounts" },
+  { date: "2026-11-19", conv: "conv-009", kind: "added", topic: "New risk", text: "Forecast pilot: Bakery at 18% MAPE, above the 15% target" },
+  { date: "2026-11-19", conv: "conv-008", kind: "updated", topic: "Budget", old: "120 person-days", text: "135 person-days (CR-01 approved)" },
+  { date: "2026-11-19", conv: "conv-008", kind: "updated", topic: "Scope", old: "Promo Effectiveness at go-live", text: "Promo Effectiveness moved to phase 2" },
+  { date: "2026-11-19", conv: "conv-008", kind: "updated", topic: "Go-live", old: "15 January 2027", text: "16 February 2027" },
+  { date: "2026-11-18", conv: "conv-007", kind: "closed", topic: "Done", text: "VPN access for the team works since 16 November" },
+  { date: "2026-11-18", conv: "conv-007", kind: "updated", topic: "Platform", old: "Snowflake on AWS, Fivetran", text: "Azure Databricks, Azure Data Factory" },
+  { date: "2026-11-17", conv: "conv-006", kind: "updated", topic: "Steering", old: "Thursdays 10:00, one-page summary", text: "Tuesdays 14:00, live demo on real data" },
+  { date: "2026-11-17", conv: "conv-006", kind: "updated", topic: "Sponsor", old: "Daniel Price, CDO", text: "Sophie Laurent, interim CDO, from 1 December (Daniel left on 30 November)" },
+];
+
+// Client brief: current memory. `was` + `changed` let the brief show corrections too.
+const BRIEF = [
+  { title: "Plan", facts: [
+    { k: "Go-live", v: "16 February 2027, for Sales Performance and Inventory Health", was: "15 January 2027", changed: "2026-11-19", conv: "conv-008" },
+    { k: "Platform", v: "Azure Databricks, ingestion with Azure Data Factory", was: "Snowflake on AWS, Fivetran", changed: "2026-11-18", conv: "conv-007" },
+    { k: "Phase 2", v: "Promo Effectiveness dashboard", changed: "2026-11-19", conv: "conv-008" },
+    { k: "Budget", v: "Fixed price, 135 person-days", was: "120 person-days", changed: "2026-11-19", conv: "conv-008" },
+    { k: "Steering", v: "Tuesdays 14:00. Next: 15 December, forecast pilot results", was: "Thursdays 10:00", changed: "2026-11-17", conv: "conv-006" },
+  ]},
+  { title: "People at Northwind", facts: [
+    { k: "Sophie Laurent, interim CDO, sponsor", v: "Wants a live demo on real data at every steering, and asks detailed questions", changed: "2026-11-17", conv: "conv-006" },
+    { k: "Claire Dubois, Finance Director", v: "Owns Sales Performance. Reviews only once numbers reconcile with her finance close", changed: "2026-11-04", conv: "conv-003" },
+    { k: "Raj Mehta, Head of IT", v: "Send requests as Jira tickets on the NWIT board, not email", changed: "2026-11-03", conv: "conv-001" },
+    { k: "Sarah Collins, Head of Merchandising", v: "Owns Promo Effectiveness (phase 2) and the forecast pilot scope", changed: "2026-11-05", conv: "conv-001" },
+  ]},
+  { title: "Open items", facts: [
+    { k: "Lea", v: "Region-to-store drill-down in Sales Performance, for 15 December", changed: "2026-12-01", conv: "conv-011" },
+    { k: "Karim", v: "Data quality report every Monday, from 7 December", changed: "2026-12-01", conv: "conv-011" },
+    { k: "Tom", v: "Present forecast pilot at the 15 December steering", changed: "2026-12-01", conv: "conv-011" },
+  ]},
+  { title: "Definitions", facts: [
+    { k: "Net sales", v: "Gross sales − VAT − returns − staff discounts", was: "without staff discounts", changed: "2026-11-20", conv: "conv-010" },
+    { k: "Week", v: "Monday to Sunday", changed: "2026-11-04", conv: "conv-003" },
+    { k: "Forecast pilot", v: "Dairy, Bakery, Frozen in 20 stores. All under 15% MAPE (Bakery 13%)", changed: "2026-12-03", conv: "conv-012" },
+  ]},
+];
+
+const ANSWERS = [
+  { q: "I'm prepping tomorrow's call with Northwind. What do I need to know?",
+    reads: ["overview.md", "people.md", "decisions.md", "conflicts.md"],
+    html: `<p>Five things changed since you were last here on 6 Nov:</p>
+<ul>
+<li>Sophie Laurent is the sponsor since 1 Dec; Daniel Price has left. She wants a live demo on real data, not a summary. <span class="src">(Amira, 17 Nov)</span></li>
+<li>The platform is Azure Databricks, not Snowflake. <span class="src">(Karim, 18 Nov)</span></li>
+<li>Go-live moved to 16 February 2027, and Promo Effectiveness is in phase 2. <span class="src">(Amira, 19 Nov)</span></li>
+<li>Net sales now also excludes staff discounts. <span class="src">(Karim, 20 Nov)</span></li>
+<li>Sophie asked for a region-to-store drill-down. That's yours, for the 15 Dec steering. <span class="src">(Amira, 1 Dec)</span></li>
+</ul>
+<p>One unconfirmed claim says Northwind is going back to Snowflake. Treat it as hearsay until Raj confirms. <span class="src">(Nina, 4 Dec)</span></p>` },
+  { q: "Is Northwind moving back to Snowflake?",
+    reads: ["decisions.md", "conflicts.md"],
+    html: `<p>Not as far as anyone has confirmed. Sophie Laurent confirmed Azure Databricks and the 16 February go-live at the 1 Dec steering. <span class="src">(Amira, 1 Dec)</span></p>
+<p>The Snowflake claim comes from a conversation Nina overheard on 4 Dec, with no named source. It is waiting for review. Ask Raj Mehta in a Jira ticket before changing anything. <span class="src">(Nina, 4 Dec)</span></p>` },
+  { q: "How does Northwind define net sales?",
+    reads: ["overview.md"],
+    html: `<p>Gross sales minus VAT, returns and staff discounts. Claire Dubois changed it on 20 Nov after the audit committee; the old definition without staff discounts must no longer be used. <span class="src">(Karim, 20 Nov)</span></p>
+<p>Weeks run Monday to Sunday. <span class="src">(Lea, 4 Nov)</span></p>` },
+  { q: "How is the forecast pilot going?",
+    reads: ["overview.md", "risks.md"],
+    html: `<p>On target. All three categories are under 15% MAPE: Dairy 11%, Bakery 13%, Frozen 12%. Bakery was at 18% on 19 Nov; promo and weather features fixed it. <span class="src">(Tom, 3 Dec)</span></p>
+<p>Tom presents the results at the 15 December steering, as a live notebook. <span class="src">(Amira, 1 Dec)</span></p>` },
+];
+
+// ---- Rendering ----
+const $ = (s) => document.querySelector(s);
+const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const first = (name) => name.split(" ")[0];
+const srcBtn = (conv) => `<span class="src">(<button data-conv="${conv}">${first(CONVS[conv][1])}, ${fmt(CONVS[conv][2])}</button>)</span>`;
+let viewer = TEAM[0];
+let conflictOpen = true;
+
+function daysBetween(a, b) { return Math.round((new Date(b) - new Date(a)) / 86400000); }
+
+function renderRail() {
+  $("#viewer").innerHTML = TEAM.map((m, i) => `<option value="${i}">${m.name}</option>`).join("");
+  $("#viewer").value = TEAM.indexOf(viewer);
+  $("#team").innerHTML = TEAM.map((m) => `<li><span class="who">${m.name}</span>${m === viewer ? '<span class="you">you</span>' : ""}
+    <div class="meta">${m.role}. Last here ${m.last_seen === TODAY ? "today" : fmt(m.last_seen)}</div></li>`).join("");
+}
+
+function renderChanges() {
+  const since = CHANGES.filter((c) => c.date > viewer.last_seen && (c.kind !== "conflict" || conflictOpen));
+  const days = daysBetween(viewer.last_seen, TODAY);
+  $("#greeting").textContent = since.length
+    ? `${first(viewer.name)}, ${since.length === 1 ? "one thing" : since.length + " things"} changed on Northwind since you were last here.`
+    : `${first(viewer.name)}, you're up to date on Northwind.`;
+  $("#sub").textContent = since.length
+    ? `Your last visit was ${days === 1 ? "yesterday" : days + " days ago"}, on ${fmt(viewer.last_seen)}. Newest first.`
+    : `Nothing has changed since your last visit on ${fmt(viewer.last_seen)}.`;
+  $("#n-changes").textContent = since.length;
+  $("#changes").innerHTML = since.length ? since.map((c) => {
+    let body;
+    if (c.kind === "updated") body = `<span class="old">${c.old}</span><span class="new">${c.text}</span>`;
+    else if (c.kind === "closed") body = c.old ? `<span class="old">${c.old}</span><span class="new">${c.text}</span>` : `<span class="closed">${c.text}</span>`;
+    else if (c.kind === "conflict") body = `${c.text}`;
+    else body = `<span class="new">${c.text}</span>`;
+    const label = c.kind === "conflict" ? `<span class="flag">Needs review: ${c.topic}</span>` : `<span class="topic">${c.topic}</span>`;
+    return `<li><span class="date">${fmt(c.date)}</span><div class="what">${label}${body} ${srcBtn(c.conv)}</div></li>`;
+  }).join("") : `<p class="empty">Ask a question on the right, or open the client brief.</p>`;
+}
+
+function renderBrief() {
+  $("#brief").innerHTML = BRIEF.map((s) => `<section><h3>${s.title}</h3><ul class="facts">${s.facts.map((f) => {
+    const fresh = f.changed > viewer.last_seen;
+    const was = fresh && f.was ? `<span class="old">${f.was}</span>` : "";
+    return `<li><span class="k">${f.k}</span><span class="v">${was}<span class="${fresh ? "new" : ""}">${f.v}</span></span> ${srcBtn(f.conv)}</li>`;
+  }).join("")}</ul></section>`).join("");
+}
+
+function renderAll() { renderRail(); renderChanges(); renderBrief(); }
+
+// Tabs
+document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t === tab));
+  document.querySelectorAll(".panel").forEach((p) => p.hidden = p.id !== tab.getAttribute("aria-controls"));
+}));
+
+$("#viewer").addEventListener("change", (e) => { viewer = TEAM[+e.target.value]; renderAll(); });
+
+// Conflict review
+$("#conflict-actions").addEventListener("click", (e) => {
+  const choice = e.target.dataset.resolve;
+  if (!choice) return;
+  conflictOpen = false;
+  $("#n-review").textContent = "0";
+  $("#n-review").classList.remove("alert");
+  $("#conflict-actions").outerHTML = choice === "dismiss"
+    ? `<p class="resolved">Dismissed by ${first(viewer.name)}. The plan stays on Azure Databricks, go-live 16 February 2027.</p>`
+    : `<p class="resolved">Marked as confirmed by ${first(viewer.name)}. In the real app, the plan would now be updated and the old decisions moved to Superseded.</p>`;
+  renderChanges();
+});
+
+// Source dialog
+document.addEventListener("click", (e) => {
+  const conv = e.target.dataset && e.target.dataset.conv;
+  if (!conv) return;
+  const [title, author, date, body] = CONVS[conv];
+  $("#cd-title").textContent = title;
+  $("#cd-meta").textContent = `${author}, ${fmt(date)}. Conversation ${conv}`;
+  $("#cd-body").textContent = body;
+  $("#conv-dialog").showModal();
+});
+
+// Ask panel (canned answers from the gold questions)
+$("#suggest").innerHTML = ANSWERS.map((a, i) => `<button class="chip" data-a="${i}">${a.q}</button>`).join("");
+$("#suggest").addEventListener("click", (e) => { if (e.target.dataset.a) ask(ANSWERS[+e.target.dataset.a].q); });
+$("#compose").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) ask(q); $("#q").value = ""; });
+
+function ask(q) {
+  const thread = $("#thread");
+  const match = ANSWERS.find((a) => a.q.toLowerCase() === q.toLowerCase())
+    || ANSWERS.find((a) => q.toLowerCase().split(/\W+/).filter((w) => w.length > 4).some((w) => a.q.toLowerCase().includes(w)));
+  thread.insertAdjacentHTML("beforeend", `<div class="msg user">${q.replace(/</g, "&lt;")}</div>`);
+  const reading = document.createElement("div");
+  reading.className = "msg reading live";
+  reading.innerHTML = `Reading memory: ${(match ? match.reads : ["overview.md"]).map((f) => `<code>${f}</code>`).join(", ")}`;
+  thread.appendChild(reading);
+  thread.scrollTop = thread.scrollHeight;
+  setTimeout(() => {
+    reading.classList.remove("live");
+    const html = match ? match.html : `<p>This mockup only answers the suggested questions. In the app, the question goes to the agent with the Northwind memory attached.</p>`;
+    thread.insertAdjacentHTML("beforeend", `<div class="msg agent">${html}</div>`);
+    thread.scrollTop = thread.scrollHeight;
+  }, 900);
+}
+
+renderAll();
+</script>
+</body>
+</html>

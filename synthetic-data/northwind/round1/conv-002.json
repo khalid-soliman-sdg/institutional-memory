@@ -1,0 +1,15 @@
+{
+  "conversation_id": "conv-002",
+  "client_id": "northwind",
+  "author": {"name": "Karim Benali", "role": "Data Engineer"},
+  "date": "2026-11-03",
+  "channel": "chat",
+  "title": "Target platform and ingestion",
+  "messages": [
+    {"speaker": "user", "text": "Quick update after my session with Raj Mehta. Decision: the target platform is Snowflake on AWS, eu-west-1. Ingestion from SQL Server goes through Fivetran."},
+    {"speaker": "agent", "text": "Got it. Is anything blocking you from starting the ingestion work?"},
+    {"speaker": "user", "text": "Yes, I don't have network access yet. Raj will set up VPN access for our team by 10 November. Until then I can only work on the data model offline."},
+    {"speaker": "agent", "text": "Understood. Anything to know about working with Raj?"},
+    {"speaker": "user", "text": "He prefers everything in a Jira ticket on their NWIT board, not email. Requests by email get lost."}
+  ]
+}

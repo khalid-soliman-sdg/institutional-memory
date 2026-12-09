@@ -1,0 +1,16 @@
+{
+  "conversation_id": "conv-009",
+  "client_id": "northwind",
+  "author": {"name": "Tom Okafor", "role": "Data Scientist"},
+  "date": "2026-11-19",
+  "channel": "chat",
+  "title": "Pandas help and pilot numbers",
+  "messages": [
+    {"speaker": "user", "text": "Can you fix this? df.groupby('store').agg({'sales': sum}) gives me a FutureWarning."},
+    {"speaker": "agent", "text": "Pass the aggregation as a string: df.groupby('store').agg({'sales': 'sum'})."},
+    {"speaker": "user", "text": "Thanks. Unrelated, but heads-up for anyone emailing Sarah Collins this week: she's off on sick leave after a surgery, back next Monday. Also does anyone want to do lunch at the Thai place on Friday?"},
+    {"speaker": "user", "text": "Oh and pilot numbers: the first baseline model gives MAPE 18% on Bakery, above the 15% target. Dairy and Frozen are already under 15%. I'm adding promo and weather features to fix Bakery."},
+    {"speaker": "agent", "text": "Noted. Do you expect Bakery under 15% before the mid-December steering?"},
+    {"speaker": "user", "text": "I hope so, but it's a risk."}
+  ]
+}

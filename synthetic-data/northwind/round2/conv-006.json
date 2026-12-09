@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-006",
+  "client_id": "northwind",
+  "author": {"name": "Amira Haddad", "role": "Engagement Manager"},
+  "date": "2026-11-17",
+  "channel": "meeting-notes",
+  "title": "Steering committee — sponsor change",
+  "messages": [
+    {"speaker": "user", "text": "STEERING — Northwind — 17 Nov 2026 (moved from Thursday this week)\n\nBig news: Daniel Price is leaving Northwind. His last day is 30 November.\nSophie Laurent, currently Head of Analytics, becomes interim CDO and our programme sponsor from 1 December.\nFrom December the steering committee moves to Tuesdays at 14:00.\nSophie's style is different from Daniel's: she does not want an executive summary. She wants a live demo of the dashboards on real data at every steering, and she'll ask detailed questions."},
+    {"speaker": "agent", "text": "Thanks. Does Daniel's departure change scope or budget?"},
+    {"speaker": "user", "text": "Not by itself. But Raj raised a platform question at the end. Karim is following up with him tomorrow."}
+  ]
+}

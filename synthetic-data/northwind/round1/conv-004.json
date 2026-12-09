@@ -1,0 +1,13 @@
+{
+  "conversation_id": "conv-004",
+  "client_id": "northwind",
+  "author": {"name": "Tom Okafor", "role": "Data Scientist"},
+  "date": "2026-11-05",
+  "channel": "email",
+  "title": "Forecast pilot scope",
+  "messages": [
+    {"speaker": "user", "text": "Forwarding the scope I agreed with Sarah Collins for the forecast pilot:\n\nSubject: Demand forecast pilot — agreed scope\n\nHi Tom,\nAs discussed: the pilot covers three categories, Dairy, Bakery and Frozen, in 20 pilot stores. You'll have two years of daily sales history. Success criterion: MAPE below 15% at weekly store-category level. Results to be presented at the steering committee in mid-December.\nBest,\nSarah Collins, Head of Merchandising"},
+    {"speaker": "agent", "text": "Thanks, Tom. Do we have the list of the 20 pilot stores?"},
+    {"speaker": "user", "text": "Not yet. Sarah will send it by 13 November."}
+  ]
+}
