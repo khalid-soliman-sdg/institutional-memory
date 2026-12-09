@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+# IDs written by create_agent.py; per-user
+.agent_id
+.environment_id
+.memory_store_id
+outputs/
