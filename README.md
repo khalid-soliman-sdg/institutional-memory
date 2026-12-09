@@ -17,11 +17,17 @@ That's the demo: same question, two sessions, visibly sharper answer.
 
 You need a workspace API key on the Console (your hackathon team workspace).
 
+From the repo root:
+
 ```bash
-cd 02-institutional-memory-agent
-pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
+uv venv --python 3.12            # or: python -m venv .venv
+uv pip install -r requirements.txt   # or: .venv/bin/pip install -r requirements.txt
+cp .env.example .env             # then put your key in .env
 ```
+
+Run the scripts with the venv's Python: `.venv/bin/python create_agent.py` (Windows: `.venv\Scripts\python create_agent.py`), or activate the venv first.
+
+The scripts load `ANTHROPIC_API_KEY` from `.env`. Git ignores that file, so your key never gets committed. Setting `ANTHROPIC_API_KEY` in your shell instead also works.
 
 That's it. No infrastructure to spin up. Managed Agents handles the runtime.
 
