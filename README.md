@@ -81,6 +81,22 @@ Side-by-side terminal windows:
 
 Read both out loud. Let the room see the agent's answer sharpen. Then open the memory store on the third terminal — show what the agent chose to remember.
 
+## Customer Fingerprint app (Streamlit UI)
+
+A one-page UI where colleagues share notes about a customer and the agent keeps a shared "fingerprint" in memory. Spec and plan: [`specs/`](./specs/).
+
+Keep the venv **outside** any Google Drive / OneDrive synced folder, or installs crawl:
+
+```powershell
+uv venv $HOME\.venvs\institutional-memory
+uv pip install -r requirements.txt --python $HOME\.venvs\institutional-memory\Scripts\python.exe
+$py = "$HOME\.venvs\institutional-memory\Scripts\python.exe"
+& $py create_agent.py --fingerprint     # once per team; writes .agent_id / .environment_id / .memory_store_id
+& $py -m streamlit run app.py           # opens http://localhost:8501
+```
+
+Demo: **Reset memory** → **Load round1** → **Load round2** (or paste a note) → check the timeline → **Brief me before a call**. Each click is a full agent session (30–90 s).
+
 ## What's in this folder
 
 ```
@@ -93,7 +109,12 @@ Read both out loud. Let the room see the agent's answer sharpen. Then open the m
 ├── run_session_1.py               (session 1 — uses round1 docs)
 ├── run_session_2.py               (session 2 — adds round2 docs, asks same question)
 ├── stretch_memory_curator.py      (stretch: curator sub-agent)
+├── app.py                         (Customer Fingerprint Streamlit UI)
+├── agent_core.py                  (session loop + memory read/reset used by app.py)
+├── snapshot.py                    (memory snapshots and diffs for the timeline)
+├── specs/                         (Customer Fingerprint spec and build plan)
 └── synthetic-data/
     ├── round1/                    (initial context — onboarding handbook, policies, customer cases)
-    └── round2/                    (updates and contradictions)
+    ├── round2/                    (updates and contradictions)
+    └── customer/                  (colleague notes for the fingerprint app, round1/round2)
 ```
