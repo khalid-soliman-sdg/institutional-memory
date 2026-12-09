@@ -95,7 +95,21 @@ $py = "$HOME\.venvs\institutional-memory\Scripts\python.exe"
 & $py -m streamlit run app.py           # opens http://localhost:8501
 ```
 
-Demo: **Reset memory** → **Load round1** → **Load round2** (or paste a note) → check the timeline → **Brief me before a call**. Each click is a full agent session (30–90 s).
+### Demo script (2 min)
+
+Each click is a full agent session and uses API credit. Tested timings: round1 about 80 s, round2 about 60 s, brief about 20 s.
+
+**Before the audience arrives:** click **Reset memory**, then **Load round1**, and wait for it to finish.
+
+1. **"Four colleagues each know part of Harbor Logistics."** Point at the fingerprint: who decides, priorities, opportunities, projects, watch-outs. Every line names who said it.
+2. **"Two new notes arrive, and one contradicts an old one."** Click **Load round2** and talk while it runs: "Jon told us the CFO signs budgets. Ana just heard from the CIO directly that she owns it now."
+3. **"The agent resolved it, and says why."** Read the green summary: newer, first-hand note wins, and lock-in is merged (x2), not duplicated.
+4. **"It keeps history."** Point at the timeline: S1 → S2, old line struck through, new line in green.
+5. **"Ten minutes before my call…"** Click **Brief me before a call** and read the 5 cited lines aloud.
+
+Optional live test: in **Your note**, type a contradiction (e.g. "Tomás left; the new contact is Maria") and click **Add to memory**.
+
+The "Conflicting notes resolved" card shows only the last 3 changelog updates, so it can miss the CFO → CIO switch. Point at the green summary and the timeline instead.
 
 ## What's in this folder
 
