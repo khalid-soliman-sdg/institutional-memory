@@ -1,0 +1,43 @@
+SPEC: "Customer Fingerprint": shared institutional memory per customer
+Stack: Streamlit app.py + snapshot.py; reuses create_agent / run_session / inspect_memory
+Hero: account lead, 10 min before a client call, asks "what do we know?"
+
+FINGERPRINT (fixed memory structure, one file per section, per customer)
+ 1. who-decides.md: people, roles, who signs off what
+ 2. priorities.md: what they care about, sensitivities
+ 3. opportunities.md: open / won / lost, with owner
+ 4. projects.md: active / done, current phase
+ 5. watch-outs.md: risks, escalations, promises we made
+ 6. Every fact carries: source colleague, date, and source count
+
+AGENT RULES (system prompt)
+ 7. Newer, first-hand note wins a conflict; log old → new and why
+ 8. Same fact from several people = one fact, source count +1
+ 9. Never invent: if a section is empty, say "nobody has shared this yet"
+
+DATA (synthetic-data/customer/, mirrors round1/round2)
+10. round1/: 4 notes from 4 colleagues (observation, opportunity, project...)
+11. round2/: 2 notes, one contradicts round1 (budget owner CFO → CIO),
+    one repeats a known fact (lock-in) to show merging
+
+UI (one page, mockup B)
+12. Header: customer name, sector, account lead, contributions count
+13. Left: "Share what you know" (Observation / Opportunity / Project) + feed
+14. Middle: fingerprint, 5 sections, each line cites who said it
+15. Contradiction card: both notes, which one was kept, and why
+16. Right: change timeline (added / updated / removed) + snapshot slider
+17. "Brief me before a call": 5 lines (who's in the room, cares about,
+    open opportunities, what we promised, one landmine), each cited
+
+DEMO FLOW (2 min)
+18. Empty fingerprint → load round1 → sections fill in
+19. Paste round2 conflicting note live → contradiction card appears
+20. Timeline shows the diff → click "Brief me" → read it aloud
+
+NON-GOALS: multi-customer (show a disabled switcher only), auth,
+CRM/Slack integrations, real customer data
+
+DONE WHEN
+21. Demo runs click-only plus one paste; fingerprint visibly changes
+22. Every fingerprint line and brief line shows its source colleague
+23. Missing key / agent / failed call shows a message, not a traceback

@@ -81,6 +81,36 @@ Side-by-side terminal windows:
 
 Read both out loud. Let the room see the agent's answer sharpen. Then open the memory store on the third terminal — show what the agent chose to remember.
 
+## Customer Fingerprint app (Streamlit UI)
+
+A one-page UI where colleagues share notes about a customer and the agent keeps a shared "fingerprint" in memory. Spec and plan: [`specs/`](./specs/).
+
+Keep the venv **outside** any Google Drive / OneDrive synced folder, or installs crawl:
+
+```powershell
+uv venv $HOME\.venvs\institutional-memory
+uv pip install -r requirements.txt --python $HOME\.venvs\institutional-memory\Scripts\python.exe
+$py = "$HOME\.venvs\institutional-memory\Scripts\python.exe"
+& $py create_agent.py --fingerprint     # once per team; writes .agent_id / .environment_id / .memory_store_id
+& $py -m streamlit run app.py           # opens http://localhost:8501
+```
+
+### Demo script (2 min)
+
+Each click is a full agent session and uses API credit. Tested timings: round1 about 80 s, round2 about 60 s, brief about 20 s.
+
+**Before the audience arrives:** click **Reset memory**, then **Load round1**, and wait for it to finish.
+
+1. **"Four colleagues each know part of Harbor Logistics."** Point at the fingerprint: who decides, priorities, opportunities, projects, watch-outs. Every line names who said it.
+2. **"Two new notes arrive, and one contradicts an old one."** Click **Load round2** and talk while it runs: "Jon told us the CFO signs budgets. Ana just heard from the CIO directly that she owns it now."
+3. **"The agent resolved it, and says why."** Read the green summary: newer, first-hand note wins, and lock-in is merged (x2), not duplicated.
+4. **"It keeps history."** Point at the timeline: S1 → S2, old line struck through, new line in green.
+5. **"Ten minutes before my call…"** Click **Brief me before a call** and read the 5 cited lines aloud.
+
+Optional live test: in **Your note**, type a contradiction (e.g. "Tomás left; the new contact is Maria") and click **Add to memory**.
+
+The "Conflicting notes resolved" card shows only the last 3 changelog updates, so it can miss the CFO → CIO switch. Point at the green summary and the timeline instead.
+
 ## What's in this folder
 
 ```
@@ -93,7 +123,12 @@ Read both out loud. Let the room see the agent's answer sharpen. Then open the m
 ├── run_session_1.py               (session 1 — uses round1 docs)
 ├── run_session_2.py               (session 2 — adds round2 docs, asks same question)
 ├── stretch_memory_curator.py      (stretch: curator sub-agent)
+├── app.py                         (Customer Fingerprint Streamlit UI)
+├── agent_core.py                  (session loop + memory read/reset used by app.py)
+├── snapshot.py                    (memory snapshots and diffs for the timeline)
+├── specs/                         (Customer Fingerprint spec and build plan)
 └── synthetic-data/
     ├── round1/                    (initial context — onboarding handbook, policies, customer cases)
-    └── round2/                    (updates and contradictions)
+    ├── round2/                    (updates and contradictions)
+    └── customer/                  (colleague notes for the fingerprint app, round1/round2)
 ```
